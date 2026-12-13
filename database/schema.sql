@@ -159,7 +159,7 @@ drop policy if exists "owners update organizations" on public.organizations;
 create policy "owners update organizations" on public.organizations for update to authenticated using (owner_id = (select auth.uid())) with check (owner_id = (select auth.uid()));
 
 drop policy if exists "members read memberships" on public.organization_members;
-create policy "members read memberships" on public.organization_members for select to authenticated using (user_id = (select auth.uid()) or exists (select 1 from public.organization_members mine where mine.organization_id = organization_id and mine.user_id = (select auth.uid()) and mine.role in ('owner','manager')));
+create policy "members read memberships" on public.organization_members for select to authenticated using (user_id = (select auth.uid()));
 drop policy if exists "owners add memberships" on public.organization_members;
 create policy "owners add memberships" on public.organization_members for insert to authenticated with check (user_id = (select auth.uid()) and exists (select 1 from public.organizations o where o.id = organization_id and o.owner_id = (select auth.uid())));
 
